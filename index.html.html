@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>The Journey of Pkuu & Khushu | Valentine's Day</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset & Base Styles - Optimized */
+        :root {
+            --blush-pink: #f9d6e4;
+            --pastel-red: #ffafcc;
+            --cream: #fff9f2;
+            --soft-lavender: #e6d7ff;
+            --dark-pink: #e75480;
+            --text-color: #5a3d5c;
+            --yes-green: #6bcf7f;
+            --no-red: #ff6b6b;
+            --shadow-light: rgba(233, 84, 128, 0.1);
+            --shadow-medium: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Optimized Background Pattern */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.4;
+            background-image: 
+                radial-gradient(circle at 10% 20%, var(--blush-pink) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, var(--soft-lavender) 0%, transparent 20%);
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 clamp(16px, 4vw, 32px);
+        }
+
+        /* Hero Section - Optimized */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: clamp(20px, 8vh, 80px) 20px;
+            position: relative;
+        }
+
+        .hero-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.8rem, 8vw, 4.5rem);
+            font-weight: 700;
+            color: var(--dark-pink);
+            margin-bottom: clamp(1rem, 3vh, 1.5rem);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            max-width: min(600px, 90vw);
+            margin: 0 auto clamp(1.5rem, 4vh, 2rem);
+            color: var(--text-color);
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+        }
+
+        /* Floating Hearts */
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: var(--pastel-red);
+            opacity: 0.5;
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            animation: floatHeart 10s linear infinite;
+            user-select: none;
+        }
+
+        /* Story Sections - Optimized */
+        .story-container {
+            padding: clamp(40px, 8vh, 80px) 0;
+            position: relative;
+        }
+
+        .story-section {
+            width: min(900px, 90vw);
+            margin: 0 auto clamp(60px, 12vh, 120px);
+            padding: clamp(24px, 4vw, 40px);
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: clamp(16px, 2vw, 20px);
+            box-shadow: 0 10px 30px var(--shadow-light);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .story-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .story-icon {
+            width: clamp(60px, 10vw, 80px);
+            height: clamp(60px, 10vw, 80px);
+            background: linear-gradient(135deg, var(--pastel-red), var(--soft-lavender));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: calc(clamp(-45px, -8vw, -60px)) auto clamp(20px, 3vh, 25px);
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: white;
+            box-shadow: 0 5px 15px rgba(233, 84, 128, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .story-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            color: var(--dark-pink);
+            text-align: center;
+            margin-bottom: clamp(16px, 3vh, 20px);
+            line-height: 1.3;
+        }
+
+        .story-text {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 clamp(10px, 2vw, 20px);
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            text-align: center;
+        }
+
+        .story-text p {
+            margin-bottom: clamp(12px, 2vh, 16px);
+        }
+
+        .story-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--pastel-red), var(--soft-lavender));
+            transform: translateX(-50%);
+            z-index: -1;
+            display: none; /* Hidden on mobile, shown on desktop */
+        }
+
+        /* Valentine Section - Optimized */
+        .valentine-section {
+            width: min(900px, 92vw);
+            margin: clamp(40px, 8vh, 80px) auto;
+            padding: clamp(32px, 6vw, 60px) clamp(20px, 4vw, 40px);
+            background: linear-gradient(135deg, rgba(255, 175, 204, 0.92), rgba(230, 215, 255, 0.92));
+            border-radius: clamp(20px, 3vw, 25px);
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(233, 84, 128, 0.2);
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 1s ease, transform 1s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .valentine-section.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .valentine-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            color: var(--dark-pink);
+            margin-bottom: clamp(24px, 5vh, 40px);
+            line-height: 1.3;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .heartbeat {
+            animation: heartbeat 1.5s ease infinite;
+            display: inline-block;
+        }
+
+        /* Heart Balloons - Optimized */
+        .heart-balloon {
+            position: fixed;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            z-index: 999;
+            pointer-events: none;
+            animation: floatBalloon 15s linear infinite;
+            filter: drop-shadow(0 0 8px rgba(233, 84, 128, 0.3));
+            user-select: none;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        /* Buttons - Optimized */
+        .valentine-buttons {
+            display: flex;
+            justify-content: center;
+            gap: clamp(20px, 4vw, 40px);
+            margin-top: clamp(32px, 6vh, 50px);
+            position: relative;
+            z-index: 3;
+            flex-wrap: wrap;
+        }
+
+        .valentine-btn {
+            padding: clamp(14px, 2.5vh, 20px) clamp(32px, 5vw, 50px);
+            font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+            min-width: clamp(140px, 30vw, 180px);
+            touch-action: manipulation;
+            -webkit-touch-callout: none;
+        }
+
+        .valentine-btn:active {
+            transform: translateY(2px);
+        }
+
+        .yes-btn {
+            background-color: var(--yes-green);
+            color: white;
+        }
+
+        .no-btn {
+            background-color: var(--no-red);
+            color: white;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+        }
+
+        .no-btn.escaping {
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* Success Message - Optimized */
+        .success-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            padding: 20px;
+        }
+
+        .success-message.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .success-content {
+            text-align: center;
+            padding: clamp(24px, 5vw, 40px);
+            width: min(700px, 90vw);
+            animation: popIn 1s ease 0.3s both;
+        }
+
+        .success-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.8rem, 8vw, 4.5rem);
+            color: var(--dark-pink);
+            margin-bottom: clamp(20px, 4vh, 30px);
+            line-height: 1.2;
+        }
+
+        .success-text {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            margin-bottom: clamp(24px, 5vh, 40px);
+            color: var(--text-color);
+        }
+
+        .celebration-hearts {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-top: clamp(16px, 4vh, 20px);
+            animation: bounce 2s infinite;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: clamp(24px, 5vh, 40px) 0;
+            color: var(--text-color);
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            opacity: 0.8;
+        }
+
+        /* Animations - Optimized */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes floatBalloon {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+            }
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            70% {
+                transform: scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-15px);
+            }
+            60% {
+                transform: translateY(-7px);
+            }
+        }
+
+        /* Desktop Optimizations */
+        @media (min-width: 768px) {
+            .timeline {
+                display: block;
+            }
+            
+            .story-section:nth-child(even) {
+                margin-left: auto;
+            }
+            
+            .valentine-btn:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+            }
+            
+            .valentine-btn:hover::before {
+                transform: translateX(100%);
+            }
+            
+            .valentine-btn::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(255, 255, 255, 0.1);
+                transform: translateX(-100%);
+                transition: transform 0.6s ease;
+            }
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 767px) {
+            .valentine-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .valentine-btn {
+                width: min(250px, 80vw);
+            }
+            
+            .floating-heart {
+                animation-duration: 8s; /* Faster on mobile for better performance */
+            }
+            
+            .heart-balloon {
+                animation-duration: 12s; /* Faster on mobile */
+                font-size: 1.5rem; /* Smaller on mobile */
+            }
+        }
+
+        /* Large Desktop */
+        @media (min-width: 1400px) {
+            .container {
+                max-width: 1400px;
+            }
+            
+            .hero-title {
+                font-size: 5rem;
+            }
+        }
+
+        /* Performance Optimizations */
+        .performance-optimize {
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+        }
+
+        /* Loading State */
+        .loading {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .loaded {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Pattern -->
+    <div class="bg-pattern"></div>
+
+    <!-- Floating Hearts -->
+    <div class="floating-hearts" id="floating-hearts"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="hero-title">The Journey of Pkuu & Khushu</h1>
+        <p class="hero-subtitle">From strangers to soulmates, a beautiful love story unfolds...</p>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down" style="color: var(--dark-pink); font-size: 1.5rem; animation: bounce 2s ease-in-out infinite;"></i>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <div class="timeline"></div>
+
+    <!-- Story Sections -->
+    <div class="story-container">
+        <!-- Section 1: Social Media Chat -->
+        <section class="story-section" id="section1">
+            <div class="story-icon">
+                <i class="fas fa-comments"></i>
+            </div>
+            <h2 class="story-title">Social Media Chat</h2>
+            <div class="story-text">
+                <p>It all started with a simple "hello" on social media. A random message that sparked a connection neither expected.</p>
+                <p>Late night conversations became our routine, sharing thoughts, dreams, and laughter through screens that couldn't contain the growing connection between us.</p>
+                <p>Those blue ticks and typing indicators became the most exciting part of our days, as we discovered shared interests and a surprising comfort in our digital conversations.</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Becoming Friends -->
+        <section class="story-section" id="section2">
+            <div class="story-icon">
+                <i class="fas fa-user-friends"></i>
+            </div>
+            <h2 class="story-title">Becoming Friends</h2>
+            <div class="story-text">
+                <p>Those casual chats turned into daily conversations. We discovered shared interests, similar humor, and a comfortable ease in talking to each other.</p>
+                <p>We started sharing our days, our thoughts, our favorite songs and movies. What began as random messages became the highlight of our days.</p>
+                <p>From recommending music to discussing life's little moments, our friendship grew organically, building a foundation of trust and understanding.</p>
+            </div>
+        </section>
+
+        <!-- Section 3: Best Friends -->
+        <section class="story-section" id="section3">
+            <div class="story-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h2 class="story-title">Best Friends</h2>
+            <div class="story-text">
+                <p>Soon, we were sharing everything - dreams, fears, successes, and failures. We became each other's go-to person, the first to share good news and the shoulder to lean on during tough times.</p>
+                <p>Our friendship deepened into something special, a bond that felt different from any other. We realized we'd found a best friend in each other.</p>
+                <p>The comfort of being completely ourselves, without any pretenses, made our connection truly unique and irreplaceable.</p>
+            </div>
+        </section>
+
+        <!-- Section 4: Lovers -->
+        <section class="story-section" id="section4">
+            <div class="story-icon">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <h2 class="story-title">Lovers</h2>
+            <div class="story-text">
+                <p>Somewhere along the way, friendship blossomed into love. It wasn't a sudden realization but a gradual awakening - the way our conversations lingered, the excitement when we saw each other's notifications, the comfort in just being together.</p>
+                <p>We fell in love not with grand gestures, but with the thousand little moments that made our connection special.</p>
+                <p>What started as friendship had quietly transformed into something deeper, more beautiful, and more meaningful than either of us could have imagined.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Final Valentine Section -->
+    <section class="valentine-section" id="valentine">
+        <div class="valentine-message">
+            "Pkuu… will you be my Valentine?" <span class="heartbeat">💖</span><br>
+            <span style="font-size: clamp(1.5rem, 4vw, 2rem);">– Khushu</span>
+        </div>
+        
+        <div class="story-text">
+            <p>This Valentine's Day, I want to celebrate the beautiful journey that brought us together.</p>
+            <p>From that first message to this moment, every step has been magical.</p>
+            <p>Our story continues to unfold, and I can't wait to see what beautiful chapters we'll write together.</p>
+        </div>
+        
+        <!-- Interactive Buttons -->
+        <div class="valentine-buttons">
+            <button class="valentine-btn yes-btn" id="yesBtn" aria-label="Yes, I'll be your Valentine">Yes! 💝</button>
+            <button class="valentine-btn no-btn" id="noBtn" aria-label="No">No 🙁</button>
+        </div>
+    </section>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage" aria-hidden="true">
+        <div class="success-content">
+            <h2 class="success-title">Yay! You said YES! 🎉</h2>
+            <p class="success-text">This is the beginning of our forever Valentine's Day! 💖</p>
+            <p class="success-text">Thank you for being my Valentine, Pkuu! I can't wait to create more beautiful memories together.</p>
+            <div class="celebration-hearts">
+                💖💕💞💓💗💘💝
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Made with <i class="fas fa-heart" style="color: var(--dark-pink);"></i> for Pkuu & Khushu's love story</p>
+            <p>Happy Valentine's Day 2024</p>
+        </div>
+    </footer>
+
+    <!-- Heart Balloons Container -->
+    <div id="balloons-container" aria-hidden="true"></div>
+
+    <script>
+        // Performance-optimized initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            // Enable smooth transitions after page load
+            setTimeout(() => {
+                document.body.classList.add('loaded');
+            }, 100);
+
+            // Create floating hearts (limited quantity for performance)
+            createFloatingHearts();
+            
+            // Create heart balloons
+            createBalloons();
+            
+            // Initialize interactive elements
+            initInteractions();
+            
+            // Initialize scroll animations
+            initScrollAnimations();
+        });
+
+        // Optimized floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('floating-hearts');
+            const heartCount = window.innerWidth < 768 ? 12 : 20; // Fewer on mobile
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '❤';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.fontSize = `${Math.random() * 0.8 + 0.7}rem`;
+                heart.style.animationDelay = `${Math.random() * 10}s`;
+                heart.style.animationDuration = `${Math.random() * 5 + 8}s`;
+                container.appendChild(heart);
+            }
+        }
+
+        // Optimized balloons
+        function createBalloons() {
+            const container = document.getElementById('balloons-container');
+            const balloonCount = window.innerWidth < 768 ? 8 : 15; // Fewer on mobile
+            const emojis = ['💖', '💕', '💗', '💓', '💞'];
+            
+            for (let i = 0; i < balloonCount; i++) {
+                setTimeout(() => createBalloon(container, emojis), i * 300);
+            }
+        }
+
+        function createBalloon(container, emojis) {
+            const balloon = document.createElement('div');
+            balloon.className = 'heart-balloon performance-optimize';
+            balloon.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            // Position
+            balloon.style.left = `${Math.random() * 100}%`;
+            balloon.style.fontSize = `${Math.random() * 2 + 1.5}rem`;
+            balloon.style.animationDuration = `${Math.random() * 10 + 15}s`;
+            balloon.style.animationDelay = `${Math.random() * 3}s`;
+            balloon.style.color = `hsl(${Math.random() * 60 + 320}, 100%, 75%)`;
+            
+            container.appendChild(balloon);
+            
+            // Cleanup
+            setTimeout(() => balloon.remove(), 20000);
+        }
+
+        // Interactive buttons
+        function initInteractions() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const successMessage = document.getElementById('successMessage');
+            
+            let noClickCount = 0;
+            const escapeDistances = [
+                { x: '100px', y: '-100px' },
+                { x: '-150px', y: '80px' },
+                { x: '120px', y: '150px' },
+                { x: '-200px', y: '-80px' },
+                { x: '180px', y: '-120px' }
+            ];
+            
+            // Escape functionality for No button
+            const escapeHandler = () => {
+                if (noClickCount < escapeDistances.length) {
+                    const distance = escapeDistances[noClickCount];
+                    noBtn.style.transform = `translate(${distance.x}, ${distance.y})`;
+                    noBtn.classList.add('escaping');
+                    
+                    setTimeout(() => noBtn.classList.remove('escaping'), 800);
+                    noClickCount++;
+                    
+                    // Shrink button after escapes
+                    if (noClickCount >= 2) {
+                        const currentSize = parseFloat(window.getComputedStyle(noBtn).fontSize);
+                        noBtn.style.fontSize = `${currentSize * 0.9}px`;
+                    }
+                }
+            };
+            
+            // Event listeners with passive options for performance
+            noBtn.addEventListener('mouseover', escapeHandler, { passive: true });
+            noBtn.addEventListener('touchstart', function(e) {
+                escapeHandler();
+                e.preventDefault();
+            }, { passive: false });
+            
+            // Yes button celebration
+            yesBtn.addEventListener('click', function() {
+                // Create celebration hearts
+                createCelebrationHearts();
+                
+                // Show success message
+                setTimeout(() => successMessage.classList.add('active'), 300);
+                
+                // Vibrate on mobile if supported
+                if (navigator.vibrate) {
+                    navigator.vibrate([100, 50, 100]);
+                }
+            });
+            
+            // Close success message on click
+            successMessage.addEventListener('click', function() {
+                this.classList.remove('active');
+            });
+        }
+
+        // Celebration hearts
+        function createCelebrationHearts() {
+            const count = window.innerWidth < 768 ? 20 : 30;
+            
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '💖';
+                    heart.style.cssText = `
+                        position: fixed;
+                        font-size: ${Math.random() * 2 + 1.5}rem;
+                        left: ${Math.random() * 100}%;
+                        top: ${Math.random() * 100}%;
+                        z-index: 1001;
+                        animation: floatHeart ${Math.random() + 1}s linear forwards;
+                        pointer-events: none;
+                    `;
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 1500);
+                }, i * 30);
+            }
+        }
+
+        // Scroll animations with IntersectionObserver
+        function initScrollAnimations() {
+            const sections = document.querySelectorAll('.story-section, .valentine-section');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            sections.forEach(section => observer.observe(section));
+        }
+
+        // Performance optimization: Throttle balloon creation
+        let lastBalloonTime = 0;
+        const balloonInterval = 3000; // 3 seconds
+        
+        function maintainBalloons() {
+            const now = Date.now();
+            if (now - lastBalloonTime > balloonInterval) {
+                const container = document.getElementById('balloons-container');
+                if (container.children.length < (window.innerWidth < 768 ? 10 : 20)) {
+                    createBalloon(container, ['💖', '💕', '💗', '💓', '💞']);
+                }
+                lastBalloonTime = now;
+            }
+            requestAnimationFrame(maintainBalloons);
+        }
+        
+        // Start balloon maintenance
+        requestAnimationFrame(maintainBalloons);
+
+        // Optimize for mobile: reduce animations when inactive
+        let isActive = true;
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                isActive = false;
+                // Slow down animations when tab is inactive
+                document.querySelectorAll('.heart-balloon, .floating-heart').forEach(el => {
+                    el.style.animationPlayState = 'paused';
+                });
+            } else {
+                isActive = true;
+                // Resume animations
+                document.querySelectorAll('.heart-balloon, .floating-heart').forEach(el => {
+                    el.style.animationPlayState = 'running';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
